@@ -3,20 +3,38 @@ title: "Communications"
 format: html
 ---
 
-The Conversation: '[Thousands of dead puffins are washing up on Europe's beaches - why it's been such a dangerous winter for seabirds](https://theconversation.com/thousands-of-dead-puffins-are-washing-up-on-europes-beaches-why-its-been-such-a-dangerous-winter-for-seabirds-276545)'
+'[Spying on the secret lives of boobies](https://www.snexplores.org/article/tagging-red-footed-boobies-seabird-lives)' by Lisa Gardiner for Science News Explores (2026)
 
-Lancaster University press release: '[On-board camera footage offers bird's eye glimpse into seabird flights and feeding behaviour](https://www.lancaster.ac.uk/news/on-board-camera-footage-offers-birds-eye-glimpse-into-seabird-flights-and-feeding-behaviour)'
+The Conversation: ['Thousands of dead puffins are washing up on Europe's beaches - why it's been such a dangerous winter for seabirds'](https://theconversation.com/thousands-of-dead-puffins-are-washing-up-on-europes-beaches-why-its-been-such-a-dangerous-winter-for-seabirds-276545) (2026)
 
-Lancaster University press release: ['Restored rat-free islands could support hundreds of thousands more breeding seabirds'](https://www.lancaster.ac.uk/news/restored-rat-free-islands-could-support-hundreds-of-thousands-more-breeding-seabirds)
+Lancaster University press release: ['Global study reveals seabirds as critical connectors between islands, the ocean and people'](https://www.lancaster.ac.uk/news/global-study-reveals-seabirds-as-critical-connectors-between-islands-the-ocean-and-people) (2025)
 
-Lancaster University press release: ['How foraging tropical seabirds choose where to feed'](https://www.lancaster.ac.uk/sci-tech/about-us/news/how-foraging-tropical-seabirds-choose-where-to-feed)
+University of Exeter press release: ['Chagos study highlights value of vast marine protected areas'](https://news.exeter.ac.uk/faculty-of-environment-science-and-economy/chagos-study-highlights-value-of-vast-marine-protected-areas/) (2025)
 
-['Counting Calories for Seabirds'](https://hakaimagazine.com/news/counting-calories-for-seabirds/) by Rebecca Heisman for Hakai Magazine
+Lancaster University press release: ['On-board camera footage offers bird's eye glimpse into seabird flights and feeding behaviour'](https://www.lancaster.ac.uk/news/on-board-camera-footage-offers-birds-eye-glimpse-into-seabird-flights-and-feeding-behaviour) (2025)
 
-The Conversation: ['Struggling seabirds thrown a lifeline by new commercial fishing ban in the North Sea, but it may not be enough'](https://theconversation.com/struggling-seabirds-thrown-a-lifeline-by-new-commercial-fishing-ban-in-the-north-sea-but-it-may-not-be-enough-223171)
+Lancaster University press release: ['Ocean currents and bird colonies work together to keep coral reefs healthy'](https://www.lancaster.ac.uk/lec/about-us/news/ocean-currents-and-bird-colonies-work-together-to-keep-coral-reefs-healthy) (2025)
 
-Journal of Experimental Biology: ['Early Career Researcher Spotlight Interview: Ruth Dunn and James Duckworth'](https://doi.org/10.1242/jeb.247067)
+Applied Ecologists Blog: ['Beneath the waves: estimating marine bird abundances outside the breeding season'](https://appliedecologistsblog.com/2024/10/15/beneath-the-waves-estimating-marine-bird-abundances-outside-the-breeding-season/) (2024)
 
-University of Liverpool press release: ['How do puffins catch food outside the breeding season?'](https://news.liverpool.ac.uk/2019/07/10/how-puffins-catch-food-outside-the-breeding-season/)
+Lancaster University press release: ['Big sharks equal big impact, but there's a big problem'](https://www.lancaster.ac.uk/news/big-sharks-equal-big-impact-but-theres-a-big-problem) (2024)
 
-University of Liverpool press release: ['New app to estimate rates of metabolism in seabirds'](https://www.liverpool.ac.uk/study/postgraduate-research/news/articles/new-app-to-estimate-rates-of-metabolism-in-seabirds)
+Lancaster University press release: ['Restored rat-free islands could support hundreds of thousands more breeding seabirds'](https://www.lancaster.ac.uk/news/restored-rat-free-islands-could-support-hundreds-of-thousands-more-breeding-seabirds) (2024)
+
+['Counting Calories for Seabirds'](https://hakaimagazine.com/news/counting-calories-for-seabirds/) by Rebecca Heisman for Hakai Magazine (2024)
+
+Lancaster University press release: ['How foraging tropical seabirds choose where to feed'](https://www.lancaster.ac.uk/sci-tech/about-us/news/how-foraging-tropical-seabirds-choose-where-to-feed) (2024)
+
+The Conversation: ['Struggling seabirds thrown a lifeline by new commercial fishing ban in the North Sea, but it may not be enough'](https://theconversation.com/struggling-seabirds-thrown-a-lifeline-by-new-commercial-fishing-ban-in-the-north-sea-but-it-may-not-be-enough-223171) (2024)
+
+Journal of Experimental Biology: ['Early Career Researcher Spotlight Interview: Ruth Dunn and James Duckworth'](https://doi.org/10.1242/jeb.247067) (2023)
+
+Lancaster University press release: ['Feathered friends can become unlikely helpers for tropical coral reefs facing climate change threat'](https://www.lancaster.ac.uk/news/feathered-friends-can-become-unlikely-helpers-for-tropical-coral-reefs-facing-climate-change-threat) (2023)
+
+Functional Ecology plain language summary: ['A new approach to investigate wild animal energy budgets'](https://fesummaries.wordpress.com/2022/04/22/a-new-approach-to-investigate-wild-animal-energy-budgets/) (2022)
+
+Seabird Ecology Group (University of Liverpool) blog: ['A year in the life of a North Atlantic seabird'](https://seguliverpool.wixsite.com/home/post/a-year-in-the-life-of-a-north-atlantic-seabird) (2020)
+
+University of Liverpool press release: ['How do puffins catch food outside the breeding season?'](https://news.liverpool.ac.uk/2019/07/10/how-puffins-catch-food-outside-the-breeding-season/) (2019)
+
+University of Liverpool press release: ['New app to estimate rates of metabolism in seabirds'](https://www.liverpool.ac.uk/study/postgraduate-research/news/articles/new-app-to-estimate-rates-of-metabolism-in-seabirds) (2018)

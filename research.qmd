@@ -11,13 +11,13 @@ Using data collected from a variety of biologging devices, I investigate year-ro
 
 ## Links between seabirds and coral reefs
 
-I work with the [LEC-REEFS](https://lec-reefs.org/) team to investigate the influence of rat eradications and habitat restoration on tropical seabird populations. We are interested in the impacts of seabird-derived nutrients marine ecosystems.
+I work with the [LEC-REEFS](https://lec-reefs.org/) team to investigate the influence of rat eradications and habitat restoration on tropical seabird populations. We are interested in the impacts of seabird-derived nutrients on marine ecosystems.
 
 ![](images/Screenshot%202023-11-16%20170335.png)
 
 ## Tropical seabird movement ecology
 
-I collaborate with Steve Votier, Alice Trevail, Robin Freeman and Malcolm Nicol on the Bertarelli Foundation's [Marine Science](https://www.marine.science/project/importance-of-the-british-indian-ocean-territory-for-seabirds/) programme. We investigate the movement ecology and connectivity of tropical seabirds within the Indian Ocean.
+I collaborate with Steve Votier, Alice Trevail, Robin Freeman and Malcolm Nicoll on the Bertarelli Foundation's [Marine Science](https://www.marine.science/) programme. We investigate the movement ecology and connectivity of tropical seabirds within the Indian Ocean.
 
 ![](images/20220110-ZSLChagosReef1-1621-01.jpg)
 
@@ -39,4 +39,4 @@ I am skilled in the identification of rocky shore organisms and previously work
 
 ![](images/12640327_733763883391360_5864429693490955033_o.jpg)
 
-*View my publications [here](https://www.ruthedunn.com/publications).*
+*View my publications [here](publications.qmd).*

@@ -1,0 +1,100 @@
+# Configuration and per-paper notes for scripts/update_publications.ts
+# Run `quarto run scripts/update_publications.ts` to regenerate publications.qmd.
+# GitHub Actions also runs this automatically every week and on every push.
+
+orcid: "0000-0003-0927-2734"
+email: "R.Dunn2@exeter.ac.uk"
+author_display: "Dunn RE"
+
+# Set to true if you want preprints (e.g. bioRxiv) included in a Preprints section
+include_preprints: false
+
+# DOIs to exclude from Publications (e.g. interviews listed on Communications)
+exclude_dois:
+  - "10.1242/jeb.247067"
+
+# Venues to exclude from Publications (e.g. The Conversation articles on Communications)
+exclude_sources:
+  - "The Conversation"
+
+# Species names to italicize automatically in publication titles
+italicize_species:
+  - "Onychoprion fuscatus"
+  - "Uria aalge"
+  - "Sula sula"
+  - "Fratercula arctica"
+
+# Standardize journal display names returned by OpenAlex
+journal_renames:
+  "Marine ornithology": "Marine Ornithology"
+  "Journal of The Royal Society Interface": "Journal of the Royal Society Interface"
+  "Proceedings of the Royal Society B: Biological Sciences": "Proceedings of the Royal Society B"
+  "Seabird Journal": "Seabird"
+
+# Optional per-DOI notes (news articles, blog posts, co-first author notes)
+# and metadata overrides (e.g. missing page numbers or book chapter editors).
+# Keys must be lowercase DOIs without the https://doi.org/ prefix.
+extras:
+  "10.5038/2074-1235.54.1.1682":
+    pages: "131-138"
+
+  "10.1098/rspb.2025.0774":
+    note: "See [here](https://www.lancaster.ac.uk/news/on-board-camera-footage-offers-birds-eye-glimpse-into-seabird-flights-and-feeding-behaviour) for a Lancaster University news article on this publication."
+
+  "10.1007/s00338-025-02676-z":
+    note: "See [here](https://www.lancaster.ac.uk/lec/about-us/news/ocean-currents-and-bird-colonies-work-together-to-keep-coral-reefs-healthy) for a Lancaster University news article on this publication."
+
+  "10.1038/s44358-025-00099-w":
+    note: "See [here](https://www.lancaster.ac.uk/news/global-study-reveals-seabirds-as-critical-connectors-between-islands-the-ocean-and-people) for a Lancaster University news article on this publication."
+
+  "10.1111/1365-2664.70117":
+    note: "See [here](https://news.exeter.ac.uk/faculty-of-environment-science-and-economy/chagos-study-highlights-value-of-vast-marine-protected-areas/) for an Exeter University news article on this publication."
+
+  "10.61350/sbj.37.6":
+    volume: "37"
+    issue: ""
+    pages: "73-92"
+
+  "10.1111/cobi.14313":
+    note: "See [here](https://www.lancaster.ac.uk/news/restored-rat-free-islands-could-support-hundreds-of-thousands-more-breeding-seabirds/) for a Lancaster University news article on this publication."
+
+  "10.1007/s00227-024-04445-y":
+    note: "See [here](https://www.lancaster.ac.uk/sci-tech/about-us/news/how-foraging-tropical-seabirds-choose-where-to-feed) for a Lancaster University news article on this publication."
+
+  "10.1002/2688-8319.12373":
+    note: "See [here](https://appliedecologistsblog.com/2024/10/15/beneath-the-waves-estimating-marine-bird-abundances-outside-the-breeding-season/) for a blog article about this manuscript."
+
+  "10.1126/science.adl2362":
+    note: "See [here](https://www.lancaster.ac.uk/news/big-sharks-equal-big-impact-but-theres-a-big-problem) for a Lancaster University news article on this publication."
+
+  "10.1242/jeb.246754":
+    pages: "jeb246754"
+    equal_contribution_count: 2
+    footnote: "\\* contributed equally."
+    note: "See [here](https://journals.biologists.com/jeb/article/226/24/jeb247067/338274/ECR-Spotlight-Ruth-Dunn-and-James-Duckworth) for an interview with me and co-lead author, James Duckworth."
+
+  "10.1126/sciadv.adj0390":
+    note: "See [here](https://www.lancaster.ac.uk/news/feathered-friends-can-become-unlikely-helpers-for-tropical-coral-reefs-facing-climate-change-threat) for a Lancaster University news article on this publication."
+
+  "10.1111/1365-2435.14059":
+    note: "See [here](https://fesummaries.wordpress.com/2022/04/22/a-new-approach-to-investigate-wild-animal-energy-budgets/) for a plain language summary of this publication."
+
+  "10.1201/9781003262190-15":
+    venue: "Biology of Sharks and Their Relatives, Third Edition, edited by Carrier JC, Simpfendorfer CA, Heithaus MR, Yopak KE. CRC Press"
+    italicize_venue: false
+
+  "10.1016/j.isci.2021.103646":
+    year: 2022
+
+  "10.3354/meps13960":
+    year: 2022
+
+  "10.1038/s41598-020-62842-x":
+    note: "See [here](https://seguliverpool.wixsite.com/home/post/a-year-in-the-life-of-a-north-atlantic-seabird) for a blog post about this publication."
+
+  "10.1111/jav.02012":
+    pages: "e02012"
+    note: "See [here](https://news.liverpool.ac.uk/2019/07/10/how-puffins-catch-food-outside-the-breeding-season/) for a University of Liverpool news article on this publication."
+
+  "10.1098/rsbl.2018.0190":
+    note: "See [here](https://www.liverpool.ac.uk/study/postgraduate-research/news/articles/new-app-to-estimate-rates-of-metabolism-in-seabirds) for a University of Liverpool news article on this publication."

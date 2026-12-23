@@ -1,0 +1,46 @@
+name: Update Publications & Publish Website
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+  schedule:
+    # Automatically check OpenAlex for new publications every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+
+concurrency:
+  group: publish-website
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Update publications from OpenAlex
+        run: quarto run scripts/update_publications.ts
+
+      - name: Commit updated publications.qmd if changed
+        run: |
+          if ! git diff --quiet publications.qmd; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add publications.qmd
+            git commit -m "Auto-update publications from OpenAlex [skip ci]"
+            git push
+          fi
+
+      - name: Render and publish to GitHub Pages
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
