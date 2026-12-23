@@ -1,12 +1,56 @@
 ---
-title: "Ruth Dunn"
-image: RDunn_square.JPEG
-about:
-  template: jolla
+title: ""
+pagetitle: "Ruth Dunn | Marine Ecology"
+page-layout: full
+toc: false
+format: html
 ---
 
-Research Scientist \| University of Exeter, Penryn Campus \| Marine Ecology
+```{=html}
+<div class="site-page">
 
-I enjoy researching the ecology and conservation biology of marine systems with a focus on marine predators. I primarily investigate the movement ecology and energetics of seabirds, as well as their influence on marine ecosystems.
+  <section class="home-hero">
+    <div class="home-portrait">
+      <img src="RDunn_square.JPEG" alt="Ruth Dunn">
+    </div>
+    <div class="home-intro">
+      <h1>Ruth Dunn</h1>
+      <div class="site-kicker home-subheading">Marine Ecologist · University of Exeter, Penryn Campus</div>
+      <div class="home-rule"></div>
+      <p>
+        I enjoy researching the ecology and conservation biology of marine systems with a focus on marine predators. I primarily investigate the movement ecology and energetics of seabirds, as well as their influence on marine ecosystems.
+      </p>
+      <p>
+        This website features information on my research interests, publications, and ways that I have communicated my research.
+      </p>
+    </div>
+  </section>
 
-This website features information on my research interests, publications, and ways that I have communicated my research.
+  <section class="home-sections">
+    <div class="home-section-item">
+      <div class="site-kicker">01 · Research</div>
+      <p>
+        Seabird movement, energetics, nutrient flows, also featuring the occasional shark.
+      </p>
+      <a class="header-link" href="research.html">View research themes →</a>
+    </div>
+
+    <div class="home-section-item">
+      <div class="site-kicker">02 · Publications</div>
+      <p>
+        A full list of my peer-reviewed journal articles and book chapters with DOI links.
+      </p>
+      <a class="header-link" href="publications.html">Browse publications →</a>
+    </div>
+
+    <div class="home-section-item">
+      <div class="site-kicker">03 · Communications</div>
+      <p>
+        Articles for <em>The Conversation</em>, magazine features, press releases, and blogs.
+      </p>
+      <a class="header-link" href="communications.html">Read communications →</a>
+    </div>
+  </section>
+
+</div>
+```

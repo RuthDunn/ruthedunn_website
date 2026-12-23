@@ -277,16 +277,47 @@ function cleanDoi(doiUrl?: string | null): string {
     .trim();
 }
 
-function formatTitle(title: string, species: string[]): string {
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function inlineMarkdownToHtml(md: string): string {
+  // Convert [text](url), **bold**, *italic*, and escaped \* to clean HTML
+  const tokens: string[] = [];
+  let s = md.replace(/\\\*/g, "&#42;");
+
+  // Extract links first so URLs aren't mangled by emphasis regexes
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, label, url) => {
+    const idx = tokens.length;
+    tokens.push(
+      `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(label)}</a>`,
+    );
+    return `\u0000LINK${idx}\u0000`;
+  });
+
+  s = escapeHtml(s);
+  s = s.replace(/&amp;#42;/g, "*");
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  s = s.replace(/\u0000LINK(\d+)\u0000/g, (_m, idx) => tokens[Number(idx)]);
+  return s;
+}
+
+function formatTitleHtml(title: string, species: string[]): string {
   let t = normalizePunctuation(title).replace(/\.+$/, "");
-  // Strip any stray HTML/italic tags returned by OpenAlex and re-apply cleanly
-  t = t.replace(/<\/?i>/gi, "*").replace(/<\/?em>/gi, "*");
+  // Convert any OpenAlex <i>/<em> tags to placeholder markers before escaping
+  t = t.replace(/<\/?(i|em)>/gi, (m) => (m.startsWith("</") ? "\u0000/EM\u0000" : "\u0000EM\u0000"));
+  t = escapeHtml(t);
+  t = t.replace(/\u0000EM\u0000/g, "<em>").replace(/\u0000\/EM\u0000/g, "</em>");
 
   for (const sp of species) {
-    // Only italicize if not already wrapped in *...*
-    const escaped = sp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(`(?<!\\*)\\b(${escaped})\\b(?!\\*)`, "g");
-    t = t.replace(re, "*$1*");
+    const escaped = escapeHtml(sp).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(?<!<em>)\\b(${escaped})\\b(?!</em>)`, "g");
+    t = t.replace(re, "<em>$1</em>");
   }
   return t;
 }
@@ -295,7 +326,7 @@ function formatCitation(work: OpenAlexWork, cfg: Config): {
   year: number;
   sortDate: string;
   isPreprint: boolean;
-  markdown: string;
+  html: string;
 } {
   const doi = cleanDoi(work.doi);
   const doiKey = doi.toLowerCase();
@@ -308,12 +339,13 @@ function formatCitation(work: OpenAlexWork, cfg: Config): {
   const eqCount = extra.equal_contribution_count ?? 0;
   const formattedAuthors = (work.authorships || []).map((a, idx) => {
     const { text, isSelf } = formatAuthor(a, cfg.orcid, cfg.author_display);
-    const base = isSelf ? `**${text}**` : text;
-    return idx < eqCount ? `${base}\\*` : base;
+    const safe = escapeHtml(text);
+    const base = isSelf ? `<strong>${safe}</strong>` : safe;
+    return idx < eqCount ? `${base}*` : base;
   }).filter(Boolean);
 
   const authorsStr = formattedAuthors.join(", ");
-  const titleStr = formatTitle(extra.title ?? work.title ?? "Untitled", cfg.italicize_species);
+  const titleStr = formatTitleHtml(extra.title ?? work.title ?? "Untitled", cfg.italicize_species);
 
   const rawVenue = extra.venue ?? work.primary_location?.source?.display_name ?? "";
   const renamedVenue = cfg.journal_renames[rawVenue] ?? rawVenue;
@@ -335,24 +367,29 @@ function formatCitation(work: OpenAlexWork, cfg: Config): {
 
   let venuePart = "";
   if (renamedVenue) {
-    venuePart = italicizeVenue ? `*${renamedVenue}*.` : `${renamedVenue}.`;
+    const safeVenue = escapeHtml(renamedVenue);
+    venuePart = italicizeVenue ? `<em>${safeVenue}</em>.` : `${safeVenue}.`;
   }
 
   let bibPart = "";
   if (volume && issue && pages) {
-    bibPart = `${volume} (${issue}): ${pages}.`;
+    bibPart = `${escapeHtml(volume)} (${escapeHtml(issue)}): ${escapeHtml(pages)}.`;
   } else if (volume && pages) {
-    bibPart = `${volume}: ${pages}.`;
+    bibPart = `${escapeHtml(volume)}: ${escapeHtml(pages)}.`;
   } else if (volume && issue) {
-    bibPart = `${volume} (${issue}).`;
+    bibPart = `${escapeHtml(volume)} (${escapeHtml(issue)}).`;
   } else if (volume) {
-    bibPart = `${volume}.`;
+    bibPart = `${escapeHtml(volume)}.`;
   } else if (pages && italicizeVenue) {
-    bibPart = `${pages}.`;
+    bibPart = `${escapeHtml(pages)}.`;
   }
 
-  const doiPart = doi ? `[doi.org/${doi}](https://doi.org/${doi}).` : "";
-  const footnotePart = extra.footnote ? ` ${extra.footnote}` : "";
+  const doiPart = doi
+    ? `<a href="https://doi.org/${escapeHtml(doi)}" target="_blank" rel="noopener">doi.org/${escapeHtml(doi)}</a>.`
+    : "";
+  const footnotePart = extra.footnote
+    ? ` ${inlineMarkdownToHtml(extra.footnote)}`
+    : "";
 
   const pieces = [
     `${authorsStr}.`,
@@ -363,12 +400,13 @@ function formatCitation(work: OpenAlexWork, cfg: Config): {
     doiPart,
   ].filter(Boolean);
 
-  let md = `${pieces.join(" ")}${footnotePart}`;
+  let html = `      <div class="pub-entry">\n        <p class="pub-citation">${pieces.join(" ")}${footnotePart}</p>`;
   if (extra.note) {
-    md += `\n\n${extra.note}`;
+    html += `\n        <p class="pub-note">${inlineMarkdownToHtml(extra.note)}</p>`;
   }
+  html += `\n      </div>`;
 
-  return { year, sortDate, isPreprint, markdown: md };
+  return { year, sortDate, isPreprint, html };
 }
 
 async function fetchOpenAlexWorks(orcid: string, email: string): Promise<OpenAlexWork[]> {
@@ -464,12 +502,15 @@ async function main() {
   const byYear = new Map<number, string[]>();
   for (const item of published) {
     if (!byYear.has(item.year)) byYear.set(item.year, []);
-    byYear.get(item.year)!.push(item.markdown);
+    byYear.get(item.year)!.push(item.html);
   }
 
   const lines: string[] = [
     "---",
-    'title: "Publications"',
+    'title: ""',
+    'pagetitle: "Publications | Ruth Dunn"',
+    "page-layout: full",
+    "toc: false",
     "format: html",
     "---",
     "",
@@ -478,26 +519,52 @@ async function main() {
       "). -->",
     "<!-- To add news links, overrides, or toggle preprints, edit publications_extras.yml and run `quarto run scripts/update_publications.ts`. -->",
     "",
-    "Please get in touch if you struggle to access any of these articles and I'll try and help.",
+    "```{=html}",
+    '<div class="site-page">',
+    "",
+    '  <header class="page-header">',
+    '    <div class="page-header-copy">',
+    "      <h1>Publications</h1>",
+    "      <p>",
+    "        Please get in touch if you struggle to access any of these articles and I'll try and help.",
+    "      </p>",
+    "    </div>",
+    '    <div class="header-links">',
+    '      <a class="header-link" href="https://scholar.google.com/citations?user=X1fJiGoAAAAJ&hl=en" target="_blank" rel="noopener"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> Google Scholar</a>',
+    `      <a class="header-link" href="https://orcid.org/${escapeHtml(cfg.orcid)}" target="_blank" rel="noopener"><i class="fa-brands fa-orcid" aria-hidden="true"></i> ORCID</a>`,
+    "    </div>",
+    "  </header>",
     "",
   ];
 
   if (preprints.length > 0) {
-    lines.push("### Preprints", "");
-    for (const p of preprints) {
-      lines.push(p.markdown, "");
-    }
+    lines.push(
+      '  <section class="year-group">',
+      '    <h2 class="year-label">Preprints</h2>',
+      '    <div class="year-entries">',
+      ...preprints.map((p) => p.html),
+      "    </div>",
+      "  </section>",
+      "",
+    );
   }
 
   const years = [...byYear.keys()].sort((a, b) => b - a);
   for (const yr of years) {
-    lines.push(`### ${yr}`, "");
-    for (const entry of byYear.get(yr)!) {
-      lines.push(entry, "");
-    }
+    lines.push(
+      '  <section class="year-group">',
+      `    <h2 class="year-label">${yr}</h2>`,
+      '    <div class="year-entries">',
+      ...byYear.get(yr)!,
+      "    </div>",
+      "  </section>",
+      "",
+    );
   }
 
-  const output = lines.join("\n").trimEnd() + "\n";
+  lines.push("</div>", "```", "");
+
+  const output = lines.join("\n");
   await Deno.writeTextFile("publications.qmd", output);
   console.log(
     `Updated publications.qmd with ${published.length} published works` +

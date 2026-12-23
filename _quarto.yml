@@ -2,6 +2,8 @@ project:
   type: website
   resources:
     - CNAME
+    - RDunn_square.JPEG
+    - images/
 
 publish:
   gh-pages: true
